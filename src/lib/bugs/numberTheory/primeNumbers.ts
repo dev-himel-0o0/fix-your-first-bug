@@ -1,5 +1,6 @@
 // fix your first bug
 export const primeNumber = (x: number): boolean => {
+  if (x < 2) return false;
   const n = Math.floor(Math.sqrt(x));
   for (let i = 2; i <= n; i++) {
     if (x % i === 0) {
