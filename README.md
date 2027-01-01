@@ -52,18 +52,30 @@ _The landing page: a short explanation, a live preview of one of the bugs, and a
 
 ## The Three Bugs
 
-| Exercise | File | What is wrong |
-| --- | --- | --- |
-| Odd Numbers | `src/lib/bugs/numberTheory/oddNumbers.ts` | Even numbers are highlighted instead of odd numbers |
-| Even Numbers | `src/lib/bugs/numberTheory/evenNumbers.ts` | Odd numbers are highlighted instead of even numbers |
-| Prime Numbers | `src/lib/bugs/numberTheory/primeNumbers.ts` | `0` and `1` are reported as prime |
+All three exercises have been fixed:
 
-Each exercise page renders a grid of numbers (`1–100` for odd/even, `0–100` for prime). The highlighted cells come straight from the buggy function, so the page itself tells you whether your fix worked.
+| Exercise | File | What was wrong | Fix |
+| --- | --- | --- | --- |
+| Odd Numbers | `src/lib/bugs/numberTheory/oddNumbers.ts` | Even numbers were highlighted instead of odd numbers | Changed `x % 2 === 0` to `x % 2 !== 0` |
+| Even Numbers | `src/lib/bugs/numberTheory/evenNumbers.ts` | Odd numbers were highlighted instead of even numbers | Changed `x % 2 !== 0` to `x % 2 === 0` |
+| Prime Numbers | `src/lib/bugs/numberTheory/primeNumbers.ts` | `0` and `1` were reported as prime | Added `if (x < 2) return false` guard |
+
+Each exercise page renders a grid of numbers (`1–100` for odd/even, `0–100` for prime). The highlighted cells come straight from the helper function, so the page itself tells you whether your fix worked.
 
 ![The Odd Numbers exercise highlighting even numbers instead of odd numbers](docs/images/screenshot-odd-numbers.png)
 
 > [!IMPORTANT]
 > Fix only the exported function. Keep the `(x: number) => boolean` signature intact so the page keeps rendering after your change.
+
+## Unit Tests
+
+Unit tests for all three number theory functions live in `tests/number-theory.test.ts`. They cover positive/negative numbers, zero, edge cases, and cross-compatibility between sync and async implementations.
+
+Run them with:
+
+```bash
+node --test tests/number-theory.test.ts
+```
 
 ## Technologies Used
 
